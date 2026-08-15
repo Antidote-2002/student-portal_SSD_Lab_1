@@ -9,3 +9,13 @@ A small C++ console application used to demonstrate practical Git workflows. The
 - A C++17 compatible compiler such as `g++`
 - A terminal
 - A GitHub account for the remote repository
+
+
+## Build
+
+Compile from the project root:
+
+```bash
+g++ -std=c++17 -Wall -Wextra -pedantic main.cpp -o student_portal
+```
+

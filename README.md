@@ -33,3 +33,8 @@ student-portal/
 ├── README.md
 └── main.cpp
 ```
+
+## Git Workflow
+
+Development is organized into small feature branches and descriptive commits. The repository demonstrates branching, merging, file operations, recovery tools, conflict resolution, and release tagging.
+

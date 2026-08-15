@@ -25,3 +25,11 @@ g++ -std=c++17 -Wall -Wextra -pedantic main.cpp -o student_portal
 ./student_portal
 ```
 
+## Project Structure
+
+```text
+student-portal/
+├── .gitignore
+├── README.md
+└── main.cpp
+```

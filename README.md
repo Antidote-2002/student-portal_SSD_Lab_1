@@ -38,3 +38,12 @@ student-portal/
 
 Development is organized into small feature branches and descriptive commits. The repository demonstrates branching, merging, file operations, recovery tools, conflict resolution, and release tagging.
 
+## Setup
+
+Clone the repository and move into the project directory:
+
+```bash
+git clone <YOUR-GITHUB-REPOSITORY-URL>
+cd student-portal
+```
+

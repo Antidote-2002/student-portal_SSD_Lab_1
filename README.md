@@ -19,3 +19,9 @@ Compile from the project root:
 g++ -std=c++17 -Wall -Wextra -pedantic main.cpp -o student_portal
 ```
 
+## Run
+
+```bash
+./student_portal
+```
+

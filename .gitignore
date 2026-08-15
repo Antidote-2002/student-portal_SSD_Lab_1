@@ -1,0 +1,10 @@
+student_portal
+*.out
+*.o
+*.exe
+build/
+.vscode/
+.idea/
+.DS_Store
+*.tmp
+*.log

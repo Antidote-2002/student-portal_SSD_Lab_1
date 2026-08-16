@@ -19,7 +19,10 @@ void StudentProfile::display() const {
 }
     
 bool StudentProfile::updateEmail(const string& email) {
-    if (email.empty()) {
+    const size_t at = email.find('@');
+    const size_t dot = email.rfind('.');
+
+    if (at == string::npos || dot == string::npos || at > dot || at == 0) {
         return false;
     }
 
@@ -27,9 +30,19 @@ bool StudentProfile::updateEmail(const string& email) {
     return true;
 }
 
+
 const string& StudentProfile::email() const {
     return email_;
 }
+bool StudentProfile::updateSemester(int semester) {
+    if (semester < 1 || semester > 4) {
+        return false;
+    }
+
+    semester_ = semester;
+    return true;
+}
+
 
 int StudentProfile::semester() const {
     return semester_;

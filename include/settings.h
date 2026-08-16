@@ -15,6 +15,7 @@ public:
     bool notificationsEnabled() const;
     void toggleCompactView();
     bool compactView() const;
+    void reset();
 
 
 };

@@ -51,3 +51,7 @@ cd student-portal
 ```
 
 The project is implemented as a terminal-based student portal for demonstrating Git workflows.
+
+## Input Validation
+
+Menu input is validated before an option is processed.

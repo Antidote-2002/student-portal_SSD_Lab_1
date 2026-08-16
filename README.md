@@ -2,14 +2,12 @@
 
 A small C++ console application used to demonstrate practical Git workflows. The project stays intentionally simple so the focus remains on version control rather than building a full web portal.
 
-
 ## Prerequisites
 
 - Git
 - A C++17 compatible compiler such as `g++`
 - A terminal
 - A GitHub account for the remote repository
-
 
 ## Build
 
@@ -36,6 +34,7 @@ student-portal/
 ├── .gitignore
 ├── README.md
 └── main.cpp
+```
 
 ## Git Workflow
 

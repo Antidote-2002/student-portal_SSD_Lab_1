@@ -1,6 +1,15 @@
+#include <iostream>
 #include "profile.h"
 
 using namespace std;
+void StudentProfile::display() const {
+    cout << "Name       : " << name_ << '\n'
+              << "Roll No.   : " << rollNumber_ << '\n'
+              << "Department : " << department_ << '\n'
+              << "Email      : " << email_ << '\n'
+              << "Semester   : " << semester_ << '\n';
+}
+
 
 StudentProfile::StudentProfile()
     : name_("AJ"),

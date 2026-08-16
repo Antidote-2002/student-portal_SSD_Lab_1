@@ -5,6 +5,7 @@
 #include "portal_utils.h"
 #include "profile.h"
 #include "dashboard.h"
+#include "settings.h"
 
 
 using namespace std;
@@ -90,6 +91,34 @@ void handleDashboard(const Dashboard& dashboard) {
     portal::printDivider();
     dashboard.displayOverallStatus();
 }
+void handleSettings(Settings& settings) {
+    while (true) {
+        cout << "\nSettings Menu\n"
+                  << "1. View settings\n"
+                  << "2. Toggle notifications\n"
+                  << "3. Toggle compact view\n"
+                  << "4. Reset settings\n"
+                  << "5. Back\n";
+
+        const int choice = portal::readIntInRange("Choose an option: ", 1, 5);
+
+        if (choice == 1) {
+            settings.display();
+        } else if (choice == 2) {
+            settings.toggleNotifications();
+            cout << "Notification preference changed.\n";
+        } else if (choice == 3) {
+            settings.toggleCompactView();
+            cout << "Compact view preference changed.\n";
+        } else if (choice == 4) {
+            settings.reset();
+            cout << "Settings reset.\n";
+        } else {
+            return;
+        }
+    }
+}
+
 
 
 int main() {

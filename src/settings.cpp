@@ -26,3 +26,7 @@ void Settings::toggleCompactView() {
 bool Settings::compactView() const {
     return compactView_;
 }
+void Settings::reset() {
+    notificationsEnabled_ = true;
+    compactView_ = false;
+}

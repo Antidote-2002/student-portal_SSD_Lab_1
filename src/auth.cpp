@@ -9,6 +9,10 @@ AuthService::AuthService()
       loggedIn_(false) {}
 
 bool AuthService::login(const string& username, const string& password) {
+    if (isLocked()) {
+        return false;
+    }
+
     if (username == validUsername_ && password == validPassword_) {
         failedAttempts_ = 0;
         loggedIn_ = true;
@@ -26,3 +30,8 @@ bool AuthService::isLoggedIn() const {
 int AuthService::failedAttempts() const {
     return failedAttempts_;
 }
+
+bool AuthService::isLocked() const {
+    return failedAttempts_ >= 3;
+}
+

@@ -16,6 +16,7 @@ public:
     AuthService();
     bool login(const string& username, const string& password);
     bool isLoggedIn() const;
+    bool isLocked() const;
     int failedAttempts() const;
 };
 

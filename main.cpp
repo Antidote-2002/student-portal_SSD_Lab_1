@@ -3,6 +3,7 @@
 
 #include "auth.h"
 #include "portal_utils.h"
+#include "profile.h"
 
 using namespace std;
 
@@ -14,11 +15,11 @@ void printBanner() {
 
 void showMenu(const AuthService& auth) {
     cout << "\nMain Menu\n"
-         << "1. " << (auth.isLoggedIn() ? "Logout" : "Login") << '\n'
-         << "2. Profile\n"
-         << "3. Dashboard\n"
-         << "4. Settings\n"
-         << "5. Exit\n";
+              << "1. " << (auth.isLoggedIn() ? "Logout" : "Login") << '\n'
+              << "2. Profile\n"
+              << "3. Dashboard\n"
+              << "4. Settings\n"
+              << "5. Exit\n";
 }
 
 bool requireLogin(const AuthService& auth) {
@@ -49,12 +50,38 @@ void handleAuthentication(AuthService& auth) {
         cout << "Login successful.\n";
     } else {
         cout << "Invalid credentials. Failed attempts: "
-             << auth.failedAttempts() << "/3\n";
+                  << auth.failedAttempts() << "/3\n";
+    }
+}
+
+void handleProfile(StudentProfile& profile) {
+    while (true) {
+        cout << "\nProfile Menu\n"
+                  << "1. View profile\n"
+                  << "2. Update email\n"
+                  << "3. Update semester\n"
+                  << "4. Back\n";
+
+        const int choice = portal::readIntInRange("Choose an option: ", 1, 4);
+
+        if (choice == 1) {
+            profile.display();
+        } else if (choice == 2) {
+            const string email = portal::readNonEmptyLine("New email: ");
+            cout << (profile.updateEmail(email) ? "Email updated.\n" : "Invalid email format.\n");
+        } else if (choice == 3) {
+            const int semester = portal::readIntInRange("Semester (1-12): ", 1, 12);
+            profile.updateSemester(semester);
+            cout << "Semester updated.\n";
+        } else {
+            return;
+        }
     }
 }
 
 int main() {
     AuthService auth;
+    StudentProfile profile;
 
     printBanner();
 
@@ -69,7 +96,7 @@ int main() {
                 break;
             case 2:
                 if (requireLogin(auth)) {
-                    cout << "Profile module will be opened.\n";
+                    handleProfile(profile);
                 }
                 break;
             case 3:

@@ -1,4 +1,5 @@
 #include "dashboard.h"
+#include <iomanip>
 
 #include <iostream>
 
@@ -13,5 +14,11 @@ void Dashboard::displayCourses() const {
     cout << "Courses\n";
     for (size_t i = 0; i < courses_.size(); ++i) {
         cout << i + 1 << ". " << courses_[i].courseName << '\n';
+    }
+}
+void Dashboard::displayAttendance() const {
+    cout << fixed << setprecision(1);
+    for (const CourseSummary& course : courses_) {
+        cout << course.courseName << ": " << course.attendance << "%\n";
     }
 }

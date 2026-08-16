@@ -19,3 +19,10 @@ void Settings::toggleNotifications() {
 bool Settings::notificationsEnabled() const {
     return notificationsEnabled_;
 }
+void Settings::toggleCompactView() {
+    compactView_ = !compactView_;
+}
+
+bool Settings::compactView() const {
+    return compactView_;
+}

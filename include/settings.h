@@ -13,6 +13,9 @@ public:
     void display() const;
     void toggleNotifications();
     bool notificationsEnabled() const;
+    void toggleCompactView();
+    bool compactView() const;
+
 
 };
 

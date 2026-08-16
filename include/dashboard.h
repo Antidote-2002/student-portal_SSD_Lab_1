@@ -21,6 +21,8 @@ public:
     void displayCourses() const;
     void displayAttendance() const;
     void displayMarks() const;
+    void displayOverallStatus() const;
+
 
 };
 

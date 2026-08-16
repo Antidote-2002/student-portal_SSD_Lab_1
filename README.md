@@ -50,3 +50,4 @@ git clone <YOUR-GITHUB-REPOSITORY-URL>
 cd student-portal
 ```
 
+The project is implemented as a terminal-based student portal for demonstrating Git workflows.

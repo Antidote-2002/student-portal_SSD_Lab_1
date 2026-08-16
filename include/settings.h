@@ -11,6 +11,9 @@ private:
 public:
     Settings();
     void display() const;
+    void toggleNotifications();
+    bool notificationsEnabled() const;
+
 };
 
 #endif

@@ -11,3 +11,11 @@ void Settings::display() const {
     cout << "Notifications : " << (notificationsEnabled_ ? "On" : "Off") << '\n'
               << "Compact view  : " << (compactView_ ? "On" : "Off") << '\n';
 }
+
+void Settings::toggleNotifications() {
+    notificationsEnabled_ = !notificationsEnabled_;
+}
+
+bool Settings::notificationsEnabled() const {
+    return notificationsEnabled_;
+}

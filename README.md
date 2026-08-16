@@ -29,10 +29,13 @@ g++ -std=c++17 -Wall -Wextra -pedantic main.cpp -o student_portal
 
 ```text
 student-portal/
+├── include/
+│   └── portal_utils.h
+├── src/
+│   └── portal_utils.cpp
 ├── .gitignore
 ├── README.md
 └── main.cpp
-```
 
 ## Git Workflow
 

@@ -4,6 +4,8 @@
 #include "auth.h"
 #include "portal_utils.h"
 #include "profile.h"
+#include "dashboard.h"
+
 
 using namespace std;
 
@@ -78,10 +80,24 @@ void handleProfile(StudentProfile& profile) {
         }
     }
 }
+void handleDashboard(const Dashboard& dashboard) {
+    cout << "\nDashboard\n";
+    dashboard.displayCourses();
+    portal::printDivider();
+    dashboard.displayAttendance();
+    portal::printDivider();
+    dashboard.displayMarks();
+    portal::printDivider();
+    dashboard.displayOverallStatus();
+}
+
 
 int main() {
     AuthService auth;
     StudentProfile profile;
+    Dashboard dashboard;
+
+
 
     printBanner();
 
@@ -101,9 +117,10 @@ int main() {
                 break;
             case 3:
                 if (requireLogin(auth)) {
-                    cout << "Dashboard module will be opened.\n";
+                    handleDashboard(dashboard);
                 }
                 break;
+
             case 4:
                 if (requireLogin(auth)) {
                     cout << "Settings module will be opened.\n";

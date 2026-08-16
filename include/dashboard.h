@@ -19,6 +19,9 @@ private:
 public:
     Dashboard();
     void displayCourses() const;
+    void displayAttendance() const;
+    void displayMarks() const;
+
 };
 
 #endif

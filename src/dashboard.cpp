@@ -22,3 +22,9 @@ void Dashboard::displayAttendance() const {
         cout << course.courseName << ": " << course.attendance << "%\n";
     }
 }
+void Dashboard::displayMarks() const {
+    cout << fixed << setprecision(1);
+    for (const CourseSummary& course : courses_) {
+        cout << course.courseName << ": " << course.marks << "/100\n";
+    }
+}

@@ -16,6 +16,7 @@ private:
 public:
     StudentProfile();
     void display() const;
+    bool updateEmail(const string& email);
     const string& email() const;
     int semester() const;
 };

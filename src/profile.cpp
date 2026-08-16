@@ -3,10 +3,10 @@
 using namespace std;
 
 StudentProfile::StudentProfile()
-    : name_("Demo Student"),
-      rollNumber_("ROLL_NUMBER"),
-      department_("Computer Science"),
-      email_("student@example.com"),
+    : name_("AJ"),
+      rollNumber_("2026202018"),
+      department_("CSIS"),
+      email_("aj@example.com"),
       semester_(1) {}
 
 const string& StudentProfile::email() const {

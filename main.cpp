@@ -12,7 +12,7 @@ using namespace std;
 
 void printBanner() {
     portal::printDivider();
-    cout << "Student Portal - Version 1.0\n";
+    cout << "Student Portal - Developer Branch\n";
     portal::printDivider();
 }
 

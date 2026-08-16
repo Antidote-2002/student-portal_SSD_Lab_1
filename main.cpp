@@ -97,10 +97,11 @@ void handleSettings(Settings& settings) {
                   << "1. View settings\n"
                   << "2. Toggle notifications\n"
                   << "3. Toggle compact view\n"
-                  << "4. Reset settings\n"
-                  << "5. Back\n";
+                  << "4. Change theme name\n"
+                  << "5. Reset settings\n"
+                  << "6. Back\n";
 
-        const int choice = portal::readIntInRange("Choose an option: ", 1, 5);
+        const int choice = portal::readIntInRange("Choose an option: ", 1, 6);
 
         if (choice == 1) {
             settings.display();
@@ -111,6 +112,10 @@ void handleSettings(Settings& settings) {
             settings.toggleCompactView();
             cout << "Compact view preference changed.\n";
         } else if (choice == 4) {
+            const string theme = portal::readNonEmptyLine("Theme name: ");
+            settings.setThemeName(theme);
+            cout << "Theme name updated.\n";
+        } else if (choice == 5) {
             settings.reset();
             cout << "Settings reset.\n";
         } else {
@@ -121,11 +126,12 @@ void handleSettings(Settings& settings) {
 
 
 
+
 int main() {
     AuthService auth;
     StudentProfile profile;
     Dashboard dashboard;
-
+    Settings settings;
 
 
     printBanner();
@@ -152,9 +158,10 @@ int main() {
 
             case 4:
                 if (requireLogin(auth)) {
-                    cout << "Settings module will be opened.\n";
+                    handleSettings(settings);
                 }
                 break;
+
             case 5:
                 cout << "Goodbye.\n";
                 running = false;

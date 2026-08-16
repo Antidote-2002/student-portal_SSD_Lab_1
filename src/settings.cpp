@@ -5,28 +5,42 @@
 using namespace std;
 
 Settings::Settings()
-    : notificationsEnabled_(true), compactView_(false) {}
-
-void Settings::display() const {
-    cout << "Notifications : " << (notificationsEnabled_ ? "On" : "Off") << '\n'
-              << "Compact view  : " << (compactView_ ? "On" : "Off") << '\n';
-}
+    : notificationsEnabled_(true), compactView_(false), themeName_("Default") {}
 
 void Settings::toggleNotifications() {
     notificationsEnabled_ = !notificationsEnabled_;
 }
 
-bool Settings::notificationsEnabled() const {
-    return notificationsEnabled_;
-}
 void Settings::toggleCompactView() {
     compactView_ = !compactView_;
+}
+
+void Settings::setThemeName(const string& themeName) {
+    if (!themeName.empty()) {
+        themeName_ = themeName;
+    }
+}
+
+void Settings::reset() {
+    notificationsEnabled_ = true;
+    compactView_ = false;
+    themeName_ = "Default";
+}
+
+void Settings::display() const {
+    cout << "Notifications : " << (notificationsEnabled_ ? "On" : "Off") << '\n'
+              << "Compact view  : " << (compactView_ ? "On" : "Off") << '\n'
+              << "Theme         : " << themeName_ << '\n';
+}
+
+bool Settings::notificationsEnabled() const {
+    return notificationsEnabled_;
 }
 
 bool Settings::compactView() const {
     return compactView_;
 }
-void Settings::reset() {
-    notificationsEnabled_ = true;
-    compactView_ = false;
+
+const string& Settings::themeName() const {
+    return themeName_;
 }
